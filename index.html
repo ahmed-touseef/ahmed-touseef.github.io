@@ -1630,7 +1630,7 @@ function tramCar(){const y=G-4;let s=`<ellipse cx="180" cy="${y+3}" rx="186" ry=
  s+=`<g transform="translate(330 ${y-60}) scale(.4)">${bust(0,0,INK,'#3a2016','#c98d62',1)}</g>`;
  // two doorways with leaves that slide apart
  s+=[48,292].map(x=>{const w=x==48?42:22;return R(x,y-104,w,82,INK,3)+R(x+2,y-102,w-4,80,'#ffe39a',2)+R(x+2,y-28,w-4,6,'#c98f00')+`<svg x="${x}" y="${y-104}" width="${w}" height="82"><g class="leafL">${R(1,2,w/2-1,80,'#c9372c',2,`stroke="${INK}" stroke-width="1.6"`)}${R(4,8,w/2-7,40,'#bfe9ff',2)}</g><g class="leafR">${R(w/2,2,w/2-1,80,'#c9372c',2,`stroke="${INK}" stroke-width="1.6"`)}${R(w/2+3,8,w/2-7,40,'#bfe9ff',2)}</g></svg>`}).join('');
- s+=R(120,y-120,108,13,INK,3)+`<text x="174" y="${y-110}" text-anchor="middle" font-family="Gabarito" font-weight="800" font-size="11.5" fill="${SUN}">1  Duomo</text><text x="196" y="${y-31}" text-anchor="middle" font-family="Gabarito" font-weight="700" font-size="11" fill="#fff6df">Milano</text>`
+ s+=R(120,y-120,108,13,INK,3)+`<text x="174" y="${y-110}" text-anchor="middle" font-family="Gabarito" font-weight="800" font-size="11.5" fill="${SUN}">2  Duomo</text><text x="196" y="${y-29}" text-anchor="middle" font-family="Gabarito" font-weight="800" font-size="15" letter-spacing=".5" fill="#fff6df">ATM Milano</text>`+R(292,y-143,30,25,INK,5)+R(294.500,y-140.500,25,20,SUN,3)+`<text x="307" y="${y-124.500}" text-anchor="middle" font-family="Gabarito" font-weight="800" font-size="18" fill="${INK}">2</text>`
  +C(352,y-33,6,'#fff3c4',`stroke="${INK}" stroke-width="2"`)+P(`M356 ${y-38}L470 ${y-58}V${y-2}L356 ${y-28}z`,'url(#lampx)')+C(7,y-33,4,'#ff8a7e',`stroke="${INK}" stroke-width="1.5"`);
  s+=R(34,y-22,96,10,INK,3)+R(230,y-22,96,10,INK,3)+[54,110,250,306].map(x=>C(x,y-12,14,INK)+C(x,y-12,10.5,'#8d89a6')+`<g class="wheel" data-x="${x}">${L(`M${x-9} ${y-12}h18M${x} ${y-21}v18`,INK,2.500)}</g>`+C(x,y-12,3.5,SUN)).join('');
  return s}
@@ -1641,7 +1641,7 @@ function tramStop(){const x=208,y=G-14;return R(x-22,y,206,16,'#cfcbe2',2,`strok
  +R(x+98,y-78,44,54,'#fff',2,`stroke="${INK}" stroke-width="2"`)+L(`M${x+104} ${y-62}h14l8 12h10M${x+110} ${y-36}l10-22 14-8`,RED,2)+L(`M${x+104} ${y-42}h30`,'#2d4bd8',2)
  +R(x+24,y-24,60,5,'#a06a34',1)+R(x+30,y-19,4,19,INK)+R(x+74,y-19,4,19,INK)
  // live board
- +R(x+50,y-108,3,6,INK)+R(x+76,y-108,3,6,INK)+R(x+32,y-126,66,19,INK,4)+`<text id="board" x="${x+65}" y="${y-112.500}" text-anchor="middle" font-family="Gabarito" font-weight="700" font-size="11.5" fill="${SUN}">1  2 min</text>`
+ +R(x+50,y-108,3,6,INK)+R(x+76,y-108,3,6,INK)+R(x+15,y-126,100,19,INK,4)+`<text id="board" x="${x+65}" y="${y-112.500}" text-anchor="middle" font-family="Gabarito" font-weight="700" font-size="11.5" fill="${SUN}">Tram 2, 2 min</text>`
  +`<g transform="translate(${x+44} ${y-22}) scale(.62)">${R(-14,0,12,34,'#34304f',3)}${R(4,0,12,34,'#2a2644',3)}${bust(0,2,'#8e7cf0','#241a18','#a86f48')}</g>`
  // stop sign
  +R(x+176,y-138,5,138,INK,1)+R(x+158,y-142,41,46,SUN,6,`stroke="${INK}" stroke-width="2.500"`)+`<text x="${x+178.500}" y="${y-126}" text-anchor="middle" font-family="Gabarito" font-weight="800" font-size="11" fill="${INK}">Duomo</text>`+R(x+168,y-121,21,15,RED,3)+R(x+171,y-118,6,5,'#fff',1)+R(x+180,y-118,6,5,'#fff',1)+C(x+173,y-105,1.8,INK)+C(x+184,y-105,1.8,INK)}
@@ -1722,9 +1722,9 @@ const street=$('#street');street.innerHTML=piazza();
 /* the tram glides in, opens its doors, takes a passenger and leaves */
 {const car=$('#trambody'),wheels=$$('#trambody .wheel'),lv=$$('#trambody .leafL'),rv=$$('#trambody .leafR'),rider=$('#rider'),board=$('#board'),STOP=-196,FROM=-1660,TO=1000,IN=7,WAIT=6,OUT=6.5,GAP=3.5,ALL=IN+WAIT+OUT+GAP;
  let clockT=1.5,prev=0,on=false;
- const place=t=>{let x=TO+200,open=0,ride=0,msg='1  2 min';
-  if(t<IN){const k=1-t/IN;x=STOP-(STOP-FROM)*k*k;msg=t>IN*.45?'1  arriving':'1  1 min'}
-  else if(t<IN+WAIT){const w=t-IN;x=STOP;open=ease(clamp(Math.min(w-.5,WAIT-.7-w)/.8,0,1));ride=clamp((w-1.8)/1.9,0,1);msg='1  boarding'}
+ const place=t=>{let x=TO+200,open=0,ride=0,msg='Tram 2, 2 min';
+  if(t<IN){const k=1-t/IN;x=STOP-(STOP-FROM)*k*k;msg=t>IN*.45?'Tram 2 arriving':'Tram 2, 1 min'}
+  else if(t<IN+WAIT){const w=t-IN;x=STOP;open=ease(clamp(Math.min(w-.5,WAIT-.7-w)/.8,0,1));ride=clamp((w-1.8)/1.9,0,1);msg='Tram 2 boarding'}
   else if(t<IN+WAIT+OUT){const k=(t-IN-WAIT)/OUT;x=STOP+(TO-STOP)*k*k;ride=1}
   const bob=t<IN+WAIT+OUT&&x!=STOP?Math.sin(x/38)*.7:0;
   car.setAttribute('transform',`translate(${x.toFixed(2)} ${bob.toFixed(2)})`);
